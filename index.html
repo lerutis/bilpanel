@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bilpanel</title><meta name="theme-color" content="#0b0f12"><meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikon.svg">
+<style>
+:root{--bg:#0b0f12;--yta:#151c21;--text:#eef3f5;--svag:#93a3ac;--gron:#46d39a;--gul:#ffc14d;--rod:#ff6b5e;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,sans-serif;display:flex;flex-direction:column;
+ padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));gap:12px}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#status{flex:1 1 180px;color:var(--svag);margin:0}
+button{font:inherit;color:var(--text);background:var(--yta);border:1px solid #2b363d;border-radius:10px;min-height:48px;padding:8px 16px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gron);outline-offset:2px}button:disabled{opacity:.4;cursor:default}
+#anslut{background:var(--gron);color:#06281a;border-color:var(--gron);font-weight:600}
+main{flex:1;display:grid;grid-template-columns:1.5fr 1fr;gap:12px 40px;align-items:center}
+.kor{text-align:center}.rad{display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,40px)}
+.blink{width:clamp(36px,7vw,72px);fill:#222c32;flex:none}.blink.pa{fill:var(--gron)}
+#fart{font-size:clamp(96px,min(23vw,40dvh),260px);line-height:.95;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.04em;min-width:1.75em}
+.enhet{color:var(--svag)}#vaxel{display:flex;justify-content:center;gap:22px;font-size:26px;font-weight:600;color:#55646d;margin-top:8px}#vaxel .pa{color:var(--text)}
+.dod{width:8px;align-self:stretch;border-radius:4px;flex:none}.dod.pa{background:var(--rod)}
+.stapel{height:10px;border-radius:5px;background:#222c32;overflow:hidden}.stapel>i{display:block;height:100%;width:0;background:var(--gron)}.stapel>.lag{background:var(--rod)}
+#kraft{display:grid;grid-template-columns:2fr 5fr;gap:3px;max-width:520px;margin:14px auto 0}#kraft .stapel:first-child{display:flex;justify-content:flex-end}#uttag{background:var(--gul)}
+.varden{display:grid;gap:18px}.stor{font-size:clamp(40px,6vw,68px);font-weight:600;line-height:1;font-variant-numeric:tabular-nums}.stor small{font-size:.4em;color:var(--svag);font-weight:400}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:16px}.par b{display:block;font-size:28px;line-height:1.15;font-variant-numeric:tabular-nums}.par small{font-size:15px;color:var(--svag);font-weight:400}
+footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#meddelande{flex:1 1 200px;margin:0;font-size:20px;min-height:1.4em}#meddelande.varning{color:var(--gul)}
+#knapplista{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}#knapplista button{min-height:64px}#knapplista .fraga{background:var(--gul);color:#2b1d00}
+#sparr{color:var(--svag);margin:0 0 8px}
+@media(max-width:700px){main{grid-template-columns:1fr;align-content:space-evenly}}
+@media(max-height:480px){.varden{gap:8px}.par{gap:6px 16px}.par b{font-size:22px}#vaxel{margin-top:0}}
+</style>
+</head>
+<body>
+<header><p id="status" role="status"></p><button id="demo">Demo</button><button id="kopiera">Kopiera logg</button><button id="anslut">Anslut</button></header>
+<main>
+ <section class="kor">
+  <div class="rad"><span class="dod" id="dodV"></span><svg class="blink" id="blinkV" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12 12 3v5h10v8H12v5z"/></svg>
+   <div id="fart">–</div><svg class="blink" id="blinkH" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12 12 3v5H2v8h10v5z"/></svg><span class="dod" id="dodH"></span></div>
+  <div class="enhet">km/h</div><div id="vaxel"><span>P</span><span>R</span><span>N</span><span>D</span></div>
+  <div id="kraft"><div class="stapel"><i id="regen"></i></div><div class="stapel"><i id="uttag"></i></div></div>
+ </section>
+ <section class="varden">
+  <div><div class="stor"><span id="soc">–</span> <small>%</small></div><div class="stapel" style="margin-top:10px"><i id="socfyll"></i></div></div>
+  <div class="par">
+   <div><b><span id="rackvidd">–</span> <small>km</small></b><span class="enhet">Räckvidd</span></div>
+   <div><b><span id="effekt">–</span> <small>kW</small></b><span class="enhet" id="effektnamn">Från batteriet</span></div>
+   <div><b><span id="ute">–</span> <small>°C</small></b><span class="enhet">Ute</span></div>
+   <div><b><span id="cell">–</span> <small>°C</small></b><span class="enhet">Battericeller</span></div>
+   <div><b><span id="kwh">–</span> <small>kWh</small></b><span class="enhet">Användbar energi</span></div>
+  </div>
+ </section>
+</main>
+<section id="knappar" hidden><p id="sparr"></p><div id="knapplista"></div></section>
+<footer><p id="meddelande"></p><button id="visa" aria-expanded="false" aria-controls="knappar">Knappar</button></footer>
+<script type="module" src="app.js"></script>
+</body></html>
